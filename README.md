@@ -18,6 +18,8 @@ Claude 디자인: SetterFit 디자인시스템  →  "SetterFit 디자인시스�
 
 - [`design-system/`](design-system/) — 브랜드북([README](design-system/README.md)), [워크플로우](design-system/workflow.md), `tokens.json`, 컴포넌트 59개의 문서(`components/<이름>/README.md`), 에셋, 폰트
 - [`generated/`](generated/) — 자동 생성: [토큰 표](generated/tokens.md), [컴포넌트 목록](generated/components.md), `tokens.css`, `tokens.ts`, `flutter/sf_tokens.dart`
+- [`docs/frontend/`](docs/frontend/) — 프론트엔드 결정(스택·구조·배포·협업) · [그림](docs/architecture/)
+- [`docs/api/`](docs/api/) — API 명세 초안(OpenAPI 3.1)
 - [`docs/policy/`](docs/policy/) — 기획이 확정한 정책 md
 - [`docs/screens/`](docs/screens/) — 화면 디스크립션 md ([템플릿](docs/screens/_template.md))
 - [`scripts/`](scripts/) — 빌드·검사·Figma 동기화 스크립트

@@ -1,0 +1,875 @@
+openapi: 3.1.0
+info:
+  title: SetterFit App API (프론트 제안 초안)
+  version: 0.1.0-draft
+  description: |
+    세터핏 앱 화면(Confluence '세터핏 앱 화면 디자인' v13)을 기준으로 프론트가 필요한 API를 정리한 초안이에요.
+    서버 구현·DB·호스팅은 개발팀이 정해요. 경로·필드 이름은 협의하면서 바꿔도 돼요.
+
+    공통 규칙
+    - JSON, 필드는 camelCase, 날짜·시각은 ISO 8601 (KST, +09:00), 금액은 원 단위 정수
+    - 인증: `Authorization: Bearer <accessToken>`. 401이면 앱이 /auth/refresh 후 한 번 재시도
+    - 목록: `cursor` + `limit` (기본 20), 응답 `nextCursor`가 null이면 끝
+    - 오류: HTTP 상태 + `Error` 본문 { code, message }. 화면 문구는 앱이 code로 정해요(message는 로그용)
+    - 기기에만 저장(서버 없음): 최근 확인한 매장(최대 5), 최근 검색어(최대 15), 권한 안내 노출 여부
+servers:
+  - url: https://api-dev.setterfit.example/v1
+    description: 개발 (주소는 개발팀 확정 후 교체)
+  - url: https://api.setterfit.example/v1
+    description: 운영
+security:
+  - bearer: []
+tags:
+  - name: Auth
+    description: 01-1 휴대폰 번호 · 문자(MO) 인증 · 재로그인
+  - name: Signup
+    description: 01-1 약관, 01-2 닉네임·생년월일
+  - name: Me
+    description: 07 마이페이지 · 알림 설정 · 탈퇴
+  - name: Cards
+    description: 02 카드 등록, 03 등록 완료·재등록, 04 홈 카드 상태, 05 카드 혜택, 07-3 카드 관리
+  - name: Home
+  - name: Stores
+    description: 06 혜택 매장 · 검색
+  - name: Support
+    description: 07-7 고객센터
+
+paths:
+  /auth/mo:
+    post:
+      tags: [Auth]
+      summary: 문자(MO) 인증 요청 (01-1-6)
+      description: 앱은 응답의 수신 번호와 문구로 기본 문자 앱을 열어요. 60초 뒤 재요청 가능, 3분 뒤 만료.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone: { type: string, pattern: '^010\d{8}$', examples: ['01012345678'] }
+      responses:
+        '201':
+          description: 요청 생성
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MoRequest' }
+        '429': { $ref: '#/components/responses/Error' }
+  /auth/mo/{requestId}:
+    get:
+      tags: [Auth]
+      summary: 문자 인증 결과 확인 (01-1-8 ~ 01-1-10)
+      description: 앱 복귀 후 3초 간격으로 최대 3분 폴링해요.
+      security: []
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: 현재 상태
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MoStatus' }
+        '404': { $ref: '#/components/responses/Error' }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: 재로그인 '이어서 사용하기' (01-1-11)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loginToken]
+              properties:
+                loginToken: { type: string }
+      responses:
+        '200':
+          description: 로그인 완료
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: 토큰 재발급
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: 새 토큰
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Tokens' }
+        '401': { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: 로그아웃 (07-5-1)
+      responses:
+        '204': { description: 로그아웃 }
+
+  /terms:
+    get:
+      tags: [Signup]
+      summary: 약관 목록 (01-1-2)
+      security: []
+      responses:
+        '200':
+          description: 약관
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Term' }
+  /nicknames/random:
+    get:
+      tags: [Signup]
+      summary: 랜덤 닉네임 (01-2-1, 주사위)
+      description: 형용사 + 동물 + 01~99. 중복이 아닌 닉네임만 돌려줘요(중복확인 생략).
+      security: []
+      responses:
+        '200':
+          description: 닉네임
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [nickname]
+                properties:
+                  nickname: { type: string, examples: ['포근한수달27'] }
+  /nicknames/availability:
+    get:
+      tags: [Signup]
+      summary: 닉네임 중복확인 (01-2-2 ~ 01-2-4, 07-2-1)
+      description: 형식(빈값·특수문자·글자 수)은 앱이 먼저 검사하고, 통과하면 이 API로 중복만 확인해요.
+      security: []
+      parameters:
+        - { name: nickname, in: query, required: true, schema: { type: string, minLength: 2, maxLength: 8 } }
+      responses:
+        '200':
+          description: 결과
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [available]
+                properties:
+                  available: { type: boolean }
+                  reason: { type: string, enum: [DUPLICATE, INVALID_FORMAT] }
+  /users:
+    post:
+      tags: [Signup]
+      summary: 회원가입 완료 (01-2-8)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [signupToken, nickname, birthDate, agreements]
+              properties:
+                signupToken: { type: string, description: MO 인증 성공 시 받은 토큰 }
+                nickname: { type: string }
+                birthDate: { type: string, format: date }
+                agreements:
+                  type: array
+                  items:
+                    type: object
+                    required: [termId, agreed]
+                    properties:
+                      termId: { type: string }
+                      agreed: { type: boolean }
+      responses:
+        '201':
+          description: 가입 + 로그인
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '403':
+          description: 만 19세 미만 (AGE_RESTRICTED) · 탈퇴 30일 이내 재가입 (REJOIN_RESTRICTED)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: 닉네임 중복 (NICKNAME_DUPLICATE)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /me:
+    get:
+      tags: [Me]
+      summary: 내 정보 + 마이페이지 요약 (07-1-1)
+      responses:
+        '200':
+          description: 내 정보
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+    patch:
+      tags: [Me]
+      summary: 닉네임 변경 (07-2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nickname]
+              properties:
+                nickname: { type: string }
+      responses:
+        '200':
+          description: 변경됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Me]
+      summary: 회원탈퇴 (07-6)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reasons, agreedNotice]
+              properties:
+                reasons: { type: array, minItems: 1, items: { type: string } }
+                otherReason: { type: string, minLength: 1, maxLength: 300 }
+                agreedNotice: { type: boolean, const: true }
+      responses:
+        '204': { description: 탈퇴 완료 }
+  /me/notification-settings:
+    get:
+      tags: [Me]
+      summary: 알림 설정 (07-4-1)
+      responses:
+        '200':
+          description: 설정
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettings' }
+    put:
+      tags: [Me]
+      summary: 알림 설정 저장
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NotificationSettings' }
+      responses:
+        '200':
+          description: 저장됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettings' }
+  /me/push-tokens:
+    put:
+      tags: [Me]
+      summary: 푸시 토큰 등록·갱신 (FCM)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, platform]
+              properties:
+                token: { type: string }
+                platform: { type: string, enum: [ios, android] }
+      responses:
+        '204': { description: 등록 }
+
+  /cards/bin/{bin}:
+    get:
+      tags: [Cards]
+      summary: BIN 조회 (02-1-1 → 02-1-2 / 02-1-5)
+      description: 6자리부터 조회해요. 404면 직접 입력 흐름(02-1-5).
+      parameters:
+        - { name: bin, in: path, required: true, schema: { type: string, pattern: '^\d{6,8}$' } }
+      responses:
+        '200':
+          description: 카드 식별
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BinResult' }
+        '404': { $ref: '#/components/responses/Error' }
+  /issuers:
+    get:
+      tags: [Cards]
+      summary: 금융사 목록 (02-1-6, 로고 3열 그리드)
+      responses:
+        '200':
+          description: 금융사
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Issuer' }
+  /card-products:
+    get:
+      tags: [Cards]
+      summary: 카드 이름 목록·검색 (02-1-3, 02-1-7 자동완성)
+      parameters:
+        - { name: issuerId, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { $ref: '#/components/schemas/CardType' } }
+        - { name: q, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/limit' }
+      responses:
+        '200':
+          description: 카드 상품
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/CardProduct' }
+  /me/cards:
+    get:
+      tags: [Cards]
+      summary: 내 카드 목록 (04 홈, 07-3-1 카드 관리)
+      description: 사용자가 정한 순서대로. 홈은 조치가 필요한 카드를 앱에서 위로 올려요.
+      responses:
+        '200':
+          description: 내 카드
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/MyCard' }
+    post:
+      tags: [Cards]
+      summary: 카드 등록 (02-1-4 → 03-1-1 / 03-2-1)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CardRegisterInput' }
+      responses:
+        '201':
+          description: 등록됨. benefitStatus=checking이면 03-2 흐름
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyCard' }
+  /me/cards/order:
+    put:
+      tags: [Cards]
+      summary: 카드 순서 변경 (07-3-2, 07-3-3)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cardIds]
+              properties:
+                cardIds: { type: array, items: { type: string } }
+      responses:
+        '204': { description: 저장 }
+  /me/cards/{cardId}:
+    parameters:
+      - { $ref: '#/components/parameters/cardId' }
+    patch:
+      tags: [Cards]
+      summary: 실적·한도·실적 기준일 입력 (04-1-2 ~ 04-1-5, 07-3-7)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                performance:
+                  type: object
+                  required: [achieved]
+                  properties:
+                    achieved: { type: boolean }
+                    tierAmount: { type: integer, description: 복수 기준일 때 달성한 가장 높은 구간(원) }
+                limitExhausted: { type: boolean }
+                baseDay: { type: string, description: "'1'~'30' 또는 'last'(말일)" }
+      responses:
+        '200':
+          description: 갱신된 카드
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyCard' }
+    delete:
+      tags: [Cards]
+      summary: 카드 삭제 (07-3-5)
+      responses:
+        '204': { description: 삭제 }
+  /me/cards/{cardId}/benefits:
+    get:
+      tags: [Cards]
+      summary: 카드 혜택 안내 (05-1-1)
+      parameters:
+        - { $ref: '#/components/parameters/cardId' }
+      responses:
+        '200':
+          description: 혜택 상세
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CardBenefitDetail' }
+  /me/cards/{cardId}/reregister:
+    post:
+      tags: [Cards]
+      summary: 카드 정보 다시 입력 (03-2-6, 푸시 03-2-4에서 진입)
+      parameters:
+        - { $ref: '#/components/parameters/cardId' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CardRegisterInput' }
+      responses:
+        '200':
+          description: 재등록됨 (03-2-7)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyCard' }
+
+  /home:
+    get:
+      tags: [Home]
+      summary: 홈 (04-1-1, 04-2-1, 04-3-1)
+      description: 카드 목록은 /me/cards와 같아요. 최근 확인한 매장은 기기 저장값으로 앱이 그려요.
+      responses:
+        '200':
+          description: 홈
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Home' }
+
+  /categories:
+    get:
+      tags: [Stores]
+      summary: 업종 필터 (06-1-1)
+      description: 표준 11개 중 내 카드로 혜택 받는 업종만, 표준 순서로.
+      responses:
+        '200':
+          description: 업종
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Category' }
+  /stores:
+    get:
+      tags: [Stores]
+      summary: 혜택 매장 목록 (06-1-1)
+      parameters:
+        - { name: category, in: query, schema: { $ref: '#/components/schemas/CategoryName' } }
+        - { $ref: '#/components/parameters/sort' }
+        - { $ref: '#/components/parameters/cursor' }
+        - { $ref: '#/components/parameters/limit' }
+      responses:
+        '200':
+          description: 매장
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, nextCursor]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/StoreSummary' } }
+                  nextCursor: { type: [string, 'null'] }
+  /search/popular:
+    get:
+      tags: [Stores]
+      summary: 인기 검색어 (06-1-2)
+      responses:
+        '200':
+          description: 최대 12개
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [keywords, baseDate]
+                properties:
+                  keywords: { type: array, maxItems: 12, items: { type: string } }
+                  baseDate: { type: string, format: date }
+  /search/suggestions:
+    get:
+      tags: [Stores]
+      summary: 자동완성 (06-1-3, 2글자 이상)
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2 } }
+      responses:
+        '200':
+          description: 상위 3개
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 3
+                items:
+                  type: object
+                  required: [name, category]
+                  properties:
+                    name: { type: string }
+                    category: { $ref: '#/components/schemas/CategoryName' }
+  /search/stores:
+    get:
+      tags: [Stores]
+      summary: 매장 검색 결과 (06-1-4 ~ 06-1-9)
+      description: DB 조회 후 없으면 서버가 웹 검색으로 확인해요(응답이 늦을 수 있어 앱은 로딩 상태를 보여줘요).
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 1 } }
+        - { $ref: '#/components/parameters/sort' }
+      responses:
+        '200':
+          description: 결과
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SearchResult' }
+
+  /faqs:
+    get:
+      tags: [Support]
+      summary: 자주 묻는 질문 (07-7-2)
+      security: []
+      responses:
+        '200':
+          description: FAQ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, question, answer]
+                  properties:
+                    id: { type: string }
+                    question: { type: string }
+                    answer: { type: string }
+  /inquiries:
+    get:
+      tags: [Support]
+      summary: 문의내역 (07-7-6, 최근 90일)
+      responses:
+        '200':
+          description: 문의
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/InquirySummary' }
+    post:
+      tags: [Support]
+      summary: 1:1 문의하기 (07-7-3)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [title, content]
+              properties:
+                title: { type: string, minLength: 1, maxLength: 30 }
+                content: { type: string, minLength: 10, maxLength: 500 }
+                photos:
+                  type: array
+                  maxItems: 3
+                  items: { type: string, contentMediaType: 'image/*', description: JPEG·JPG·PNG·HEIC }
+      responses:
+        '201':
+          description: 등록됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InquiryDetail' }
+  /inquiries/{inquiryId}:
+    get:
+      tags: [Support]
+      summary: 문의 상세 (07-7-7, 07-7-8)
+      parameters:
+        - { name: inquiryId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: 문의
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InquiryDetail' }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    cardId: { name: cardId, in: path, required: true, schema: { type: string } }
+    cursor: { name: cursor, in: query, schema: { type: string } }
+    limit: { name: limit, in: query, schema: { type: integer, default: 20, maximum: 50 } }
+    sort:
+      name: sort
+      in: query
+      schema: { type: string, enum: [benefit, performanceMet, noCondition], default: benefit }
+      description: 혜택 큰 순 / 실적 달성 카드 순 / 실적 조건 없는 카드 순 (06-1-9)
+  responses:
+    Error:
+      description: 오류
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: 앱이 화면 문구를 고르는 기준
+          examples: [UNAUTHORIZED, VALIDATION_FAILED, NICKNAME_DUPLICATE, AGE_RESTRICTED, REJOIN_RESTRICTED, CARD_NOT_FOUND, MO_EXPIRED, RATE_LIMITED, SERVER_ERROR]
+        message: { type: string }
+    Tokens:
+      type: object
+      required: [accessToken, refreshToken, expiresIn]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresIn: { type: integer, description: 초 }
+    Session:
+      type: object
+      required: [tokens, user]
+      properties:
+        tokens: { $ref: '#/components/schemas/Tokens' }
+        user: { $ref: '#/components/schemas/Me' }
+    MoRequest:
+      type: object
+      required: [requestId, toNumber, message, resendAvailableAt, expiresAt]
+      properties:
+        requestId: { type: string }
+        toNumber: { type: string, examples: ['1688-5135'] }
+        message: { type: string, description: 문자 앱에 자동 입력할 인증 문구 }
+        resendAvailableAt: { type: string, format: date-time, description: 요청 후 60초 }
+        expiresAt: { type: string, format: date-time, description: 요청 후 3분 }
+    MoStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [pending, verified, failed, expired] }
+        account:
+          type: string
+          enum: [new, returning]
+          description: verified일 때. returning = 로그아웃 후 1년 이내 같은 번호
+        signupToken: { type: string, description: account=new }
+        loginToken: { type: string, description: account=returning }
+        nickname: { type: string, description: account=returning, '○○ 님 다시 오신 걸 환영해요' }
+    Term:
+      type: object
+      required: [id, title, required, url]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        required: { type: boolean }
+        url: { type: string, format: uri }
+    Me:
+      type: object
+      required: [id, nickname, cardCount, benefitStoreCount]
+      properties:
+        id: { type: string }
+        nickname: { type: string }
+        cardCount: { type: integer }
+        benefitStoreCount: { type: integer }
+    NotificationSettings:
+      type: object
+      properties:
+        benefit:
+          type: object
+          properties:
+            benefitRegistered: { type: boolean, description: 혜택 등록 완료 (03-2-3) }
+            performanceReset: { type: boolean, description: 실적 기준일 리셋 }
+            limitNearing: { type: boolean, description: 할인 한도 임박 }
+        etc:
+          type: object
+          properties:
+            inquiryAnswered: { type: boolean }
+            cardRecheck: { type: boolean, description: 카드 이름 재확인 (03-2-4) }
+        marketing:
+          type: object
+          properties:
+            marketing: { type: boolean }
+    CardType: { type: string, enum: [credit, check] }
+    Issuer:
+      type: object
+      required: [id, name, logoUrl]
+      properties:
+        id: { type: string }
+        name: { type: string, examples: ['현대카드'] }
+        logoUrl: { type: string, format: uri }
+    CardProduct:
+      type: object
+      required: [id, name, issuerId, type]
+      properties:
+        id: { type: string }
+        name: { type: string, examples: ['Z everyday'] }
+        issuerId: { type: string }
+        type: { $ref: '#/components/schemas/CardType' }
+        imageUrl: { type: string, format: uri }
+    BinResult:
+      type: object
+      required: [issuer, type, products]
+      properties:
+        issuer: { $ref: '#/components/schemas/Issuer' }
+        type: { $ref: '#/components/schemas/CardType' }
+        brand: { type: string, examples: ['VISA'] }
+        products: { type: array, items: { $ref: '#/components/schemas/CardProduct' }, description: 카드 이름 선택 시트 (02-1-3) }
+    CardRegisterInput:
+      type: object
+      required: [bin, issuerId, type]
+      properties:
+        bin: { type: string, pattern: '^\d{6,8}$' }
+        issuerId: { type: string }
+        type: { $ref: '#/components/schemas/CardType' }
+        productId: { type: string, description: 목록에서 고른 경우 }
+        productName: { type: string, description: "DB에 없어 '입력값 그대로 입력하기'로 등록한 경우" }
+    CardStatus:
+      type: string
+      enum: [performanceMissing, limitExhausted, performanceMet, performanceUnmet, noCondition, checking]
+      description: 실적 미입력 / 한도 소진 / 실적 달성 / 실적 미달성 / 조건 없음 / 혜택 찾는 중 (Badge / Card status)
+    MyCard:
+      type: object
+      required: [id, product, issuer, status, benefitStatus]
+      properties:
+        id: { type: string }
+        product: { $ref: '#/components/schemas/CardProduct' }
+        issuer: { $ref: '#/components/schemas/Issuer' }
+        status: { $ref: '#/components/schemas/CardStatus' }
+        benefitStatus: { type: string, enum: [ready, checking, recheckNeeded] }
+        headline: { type: string, description: '대표 혜택, 예: 생활 영역 최대 10% 할인' }
+        performanceTiers: { type: array, items: { type: integer }, description: '전월 실적 구간(원). 비어 있으면 조건 없음' }
+        achievedTier: { type: [integer, 'null'] }
+        limitExhausted: { type: boolean }
+        baseDay: { type: string, description: "'1'~'30' 또는 'last'" }
+    CardBenefitDetail:
+      type: object
+      required: [card, summary, sections]
+      properties:
+        card: { $ref: '#/components/schemas/MyCard' }
+        chips:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string }
+              kind: { type: string, enum: [category, merchant] }
+        summary:
+          type: object
+          properties:
+            performanceText: { type: string, description: "값이 없으면 '없음'" }
+            limitText: { type: string }
+            annualFeeText: { type: string }
+        sections:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { type: string }
+              rows:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    target: { type: string }
+                    benefit: { type: string }
+                    limit: { type: string }
+        pointInfo: { type: [string, 'null'] }
+        notices: { type: array, items: { type: string } }
+    Home:
+      type: object
+      required: [nickname, banner, cards]
+      properties:
+        nickname: { type: string }
+        banner:
+          type: object
+          required: [type]
+          properties:
+            type: { type: string, enum: [recommend, checking, register] }
+            category: { $ref: '#/components/schemas/CategoryName' }
+            storeCount: { type: integer, description: "'할인받을 수 있는 카페가 12곳 있어요'" }
+        cards: { type: array, items: { $ref: '#/components/schemas/MyCard' } }
+    CategoryName:
+      type: string
+      enum: ['카페', '편의점', '마트', '외식', '배달', '베이커리', '주유', '쇼핑', '뷰티', '영화/문화', '교통']
+    Category:
+      type: object
+      required: [name, available]
+      properties:
+        name: { $ref: '#/components/schemas/CategoryName' }
+        available: { type: boolean }
+    BenefitSummary:
+      type: object
+      required: [label, cardId, cardName]
+      properties:
+        label: { type: string, examples: ['10% 할인'] }
+        cardId: { type: string }
+        cardName: { type: string }
+        otherCardCount: { type: integer, description: "'외 N장'" }
+    StoreSummary:
+      type: object
+      required: [id, name, category, bestBenefit]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/CategoryName' }
+        bestBenefit: { $ref: '#/components/schemas/BenefitSummary' }
+    CardBenefitRow:
+      type: object
+      required: [cardId, cardName, issuerName, benefit, recommended]
+      properties:
+        cardId: { type: string }
+        cardName: { type: string }
+        issuerName: { type: string }
+        performanceText: { type: string, examples: ['전월실적 달성'] }
+        benefit: { type: string, examples: ['10% 할인'] }
+        recommended: { type: boolean }
+    SearchStore:
+      type: object
+      required: [id, name, category, available, cards]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/CategoryName' }
+        available: { type: boolean, description: false면 '혜택 받는 카드가 없어요' (흐리게) }
+        amountThreshold: { type: [integer, 'null'], description: '결제액 탭 기준(원), 예: 30000 (06-1-5)' }
+        cards: { type: array, items: { $ref: '#/components/schemas/CardBenefitRow' } }
+        cardsBelowThreshold: { type: array, items: { $ref: '#/components/schemas/CardBenefitRow' }, description: 기준 미만 탭 }
+    SearchResult:
+      type: object
+      required: [query, count, stores, matched]
+      properties:
+        query: { type: string }
+        count: { type: integer }
+        matched: { type: boolean, description: "false = '확인되지 않는 매장명이에요' (06-1-7)" }
+        stores: { type: array, items: { $ref: '#/components/schemas/SearchStore' } }
+    InquirySummary:
+      type: object
+      required: [id, title, status, createdAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        status: { type: string, enum: [waiting, answered] }
+        createdAt: { type: string, format: date-time }
+    InquiryDetail:
+      allOf:
+        - { $ref: '#/components/schemas/InquirySummary' }
+        - type: object
+          properties:
+            content: { type: string }
+            photoUrls: { type: array, items: { type: string, format: uri } }
+            answer:
+              type: [object, 'null']
+              properties:
+                content: { type: string }
+                answeredAt: { type: string, format: date-time }
