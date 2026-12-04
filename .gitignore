@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+scripts/figma/snapshot.*.json
+node_modules/

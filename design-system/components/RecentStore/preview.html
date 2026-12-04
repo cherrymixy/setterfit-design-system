@@ -1,0 +1,10 @@
+<!-- @dsCard group="Home" height=140 -->
+<div style="padding:16px;background:var(--background-subtle);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;max-width:330px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "Chip", "p": {"store": "스타벅스"}, "k": null}, {"c": "Text", "p": {"title": "text", "store": "GS25", "benefit": "500원 할인", "card": "Simple Plan"}, "k": null}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"auto"}},e(DS.RecentStore,it.p,it.k))))));
+</script></div>

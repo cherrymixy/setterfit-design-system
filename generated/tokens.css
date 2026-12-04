@@ -1,0 +1,238 @@
+/* SetterFit tokens — generated from design-system/tokens.json by scripts/build.py. Do not edit. */
+:root {
+  --brand-primary: var(--blue-60);
+  --brand-secondary: var(--blue-30);
+  --action-primary-default: var(--blue-60);
+  --action-primary-pressed: var(--blue-80);
+  --action-primary-subtle: var(--blue-20);
+  --action-primary-foreground: var(--white);
+  --action-secondary-default: var(--blue-20);
+  --action-secondary-pressed: var(--blue-30);
+  --action-secondary-foreground: var(--blue-60);
+  --action-disabled-background: var(--gray-20);
+  --action-disabled-foreground: var(--gray-60);
+  --background-base: var(--white);
+  --background-subtle: var(--gray-10);
+  --background-brand: var(--blue-20);
+  --background-inverse: var(--gray-100);
+  --surface-base-white: var(--white);
+  --surface-primary-subtle: var(--blue-20);
+  --surface-secondary-subtle: var(--gray-10);
+  --surface-inverse: var(--gray-90);
+  --text-primary: var(--gray-100);
+  --text-secondary: var(--gray-80);
+  --text-tertiary: var(--gray-70);
+  --text-disabled: var(--gray-50);
+  --text-brand: var(--brand-primary);
+  --text-brand-readable: var(--blue-80);
+  --text-inverse: var(--white);
+  --text-danger: var(--red-50);
+  --text-input: var(--gray-90);
+  --icon-primary: var(--gray-90);
+  --icon-strong: var(--gray-100);
+  --icon-secondary: var(--gray-70);
+  --icon-disabled: var(--gray-50);
+  --icon-selected: var(--brand-primary);
+  --icon-inverse: var(--white);
+  --border-subtle: var(--gray-20);
+  --border-default: var(--gray-30);
+  --border-strong: var(--gray-70);
+  --border-focus: var(--blue-60);
+  --border-danger: var(--red-50);
+  --control-unchecked: var(--extra-check-off);
+  --status-info: var(--blue-60);
+  --status-success: var(--green-50);
+  --status-warning: var(--orange-50);
+  --status-pending: var(--yellow-50);
+  --status-danger: var(--red-50);
+  --status-info-subtle: var(--blue-10);
+  --status-success-subtle: var(--green-10);
+  --status-warning-subtle: var(--orange-10);
+  --status-pending-subtle: var(--yellow-10);
+  --status-danger-subtle: var(--red-10);
+  --graphic-brand: var(--blue-70);
+  --graphic-brand-subtle: var(--extra-splash-light);
+  --graphic-brand-deep: var(--blue-100);
+  --graphic-accent: var(--extra-splash-sky);
+  --graphic-illust-line: var(--extra-illust-line);
+  --overlay-dim: #13131399;
+  --white: #ffffff;
+  --black: #000000;
+  --gray-10: #f6f8fb;
+  --gray-20: #eef1f6;
+  --gray-30: #dce2eb;
+  --gray-40: #bbc3d0;
+  --gray-50: #9aa4b5;
+  --gray-60: #7f8a9d;
+  --gray-70: #647084;
+  --gray-80: #3a4250;
+  --gray-90: #1f2329;
+  --gray-100: #131313;
+  --blue-10: #f5faff;
+  --blue-20: #eaf5ff;
+  --blue-30: #cfe7ff;
+  --blue-40: #96cdff;
+  --blue-50: #5db3ff;
+  --blue-60: #2499ff;
+  --blue-70: #2d81ff;
+  --blue-80: #0055d4;
+  --blue-90: #0048b6;
+  --blue-100: #00122d;
+  --red-10: #fff3f4;
+  --red-20: #fbc7cc;
+  --red-30: #f89ca3;
+  --red-40: #f4707b;
+  --red-50: #f04452;
+  --red-60: #d23946;
+  --red-70: #b42e3b;
+  --red-80: #97242f;
+  --red-90: #791924;
+  --red-100: #5b0e18;
+  --orange-10: #fff6ed;
+  --orange-20: #ffdbc1;
+  --orange-30: #ffc095;
+  --orange-40: #ffa569;
+  --orange-50: #ff8a3d;
+  --orange-60: #dd7532;
+  --orange-70: #bb6027;
+  --orange-80: #9a4a1d;
+  --orange-90: #783512;
+  --orange-100: #562007;
+  --green-10: #eafbf5;
+  --green-20: #b4ead9;
+  --green-30: #7edabe;
+  --green-40: #48c9a2;
+  --green-50: #12b886;
+  --green-60: #109f74;
+  --green-70: #0d8662;
+  --green-80: #0b6c4f;
+  --green-90: #08533d;
+  --green-100: #063a2b;
+  --yellow-10: #fffae9;
+  --yellow-20: #ffeebe;
+  --yellow-30: #ffe193;
+  --yellow-40: #ffd568;
+  --yellow-50: #ffc83d;
+  --yellow-60: #ddaa32;
+  --yellow-70: #bb8d27;
+  --yellow-80: #986f1d;
+  --yellow-90: #765212;
+  --yellow-100: #543407;
+  --violet-10: #f3f2ff;
+  --violet-20: #ccd0ff;
+  --violet-30: #a5aeff;
+  --violet-40: #7e8cff;
+  --violet-50: #6d72f1;
+  --violet-60: #5c59e4;
+  --violet-70: #4b3fd6;
+  --violet-80: #3d32ac;
+  --violet-90: #2f2681;
+  --violet-100: #211957;
+  --extra-check-off: #e3eaf5;
+  --extra-splash-light: #dceaff;
+  --extra-splash-sky: #0099ff;
+  --extra-illust-line: #b1d8ff;
+  --extra-keypad-bg: #d1d4db;
+  --art-d6e4ff: #d6e4ff;
+  --art-e6efff: #e6efff;
+  --art-5b6474: #5b6474;
+  --art-262b33: #262b33;
+  --art-ffe7a3: #ffe7a3;
+  --art-f2c14e: #f2c14e;
+  --art-c9d6ea: #c9d6ea;
+  --art-8ea2c2: #8ea2c2;
+  --art-6cc4ff: #6cc4ff;
+  --art-0e6fe0: #0e6fe0;
+  --art-3b3f46: #3b3f46;
+  --art-15171b: #15171b;
+  --art-1e6fe0: #1e6fe0;
+  --art-e9edf3: #e9edf3;
+  --art-b7c2d3: #b7c2d3;
+  --art-f7c27a: #f7c27a;
+  --art-e58a2b: #e58a2b;
+  --art-9be3c4: #9be3c4;
+  --art-2fa67a: #2fa67a;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-22: 22px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+  --shadow-xxs: 0px 1px 0px 0px #0000004d;
+  --shadow-xs: 0px 2px 6px 0px #1a336614;
+  --shadow-s: 0px 8px 24px 0px #1a33661f;
+  --shadow-m: 0px 10px 24px 0px #1a337329;
+  --shadow-l: 0px 12px 28px 0px #1a33661f;
+  --shadow-xl: 0px 18px 36px -4px #1a33732e;
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-en: "Google Sans Flex", Pretendard, system-ui, sans-serif;
+}
+.title-40-regular { font-family: var(--font-sans); font-size: 40px; line-height: 1.2; font-weight: 400; letter-spacing: 0; }
+.title-28-bold { font-family: var(--font-sans); font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; }
+.title-26-bold { font-family: var(--font-sans); font-size: 26px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; }
+.heading-25-regular { font-family: var(--font-sans); font-size: 25px; line-height: 30px; font-weight: 400; letter-spacing: 0; }
+.heading-21-bold { font-family: var(--font-sans); font-size: 21px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.heading-21-medium { font-family: var(--font-sans); font-size: 21px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
+.heading-20-bold { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.body-l-18-bold { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: 0; }
+.body-l-18-medium { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.body-l-18-regular { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 400; letter-spacing: 0; }
+.body-l-17-bold { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.body-l-17-regular { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 400; letter-spacing: -0.01em; }
+.body-16-bold { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.body-16-medium { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.body-16-regular { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: -0.01em; }
+.body-15-bold { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.body-15-medium { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.body-15-regular { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.caption-14-bold { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.caption-14-medium { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.caption-14-regular { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: -0.01em; }
+.caption-13-bold { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.caption-13-medium { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.caption-13-regular { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: -0.01em; }
+.micro-12-medium { font-family: var(--font-sans); font-size: 12px; line-height: 1.2; font-weight: 500; letter-spacing: 0.08em; }
+.micro-11-bold { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.micro-10-bold { font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.micro-10-regular { font-family: var(--font-sans); font-size: 10px; line-height: 14px; font-weight: 400; letter-spacing: 0; }
+.en-title-40-regular { font-family: var(--font-en); font-size: 40px; line-height: 1.2; font-weight: 400; letter-spacing: 0; }
+.en-title-28-bold { font-family: var(--font-en); font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; }
+.en-body-l-17-bold { font-family: var(--font-en); font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.en-body-16-bold { font-family: var(--font-en); font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.en-body-15-bold { font-family: var(--font-en); font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.en-body-15-regular { font-family: var(--font-en); font-size: 15px; line-height: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.en-caption-14-medium { font-family: var(--font-en); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.en-caption-13-bold { font-family: var(--font-en); font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.en-caption-13-medium { font-family: var(--font-en); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.en-caption-13-regular { font-family: var(--font-en); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: -0.01em; }
+.en-micro-12-medium { font-family: var(--font-en); font-size: 12px; line-height: 1.2; font-weight: 500; letter-spacing: 0.08em; }
+.en-micro-10-regular { font-family: var(--font-en); font-size: 10px; line-height: 14px; font-weight: 400; letter-spacing: 0; }
+@font-face { font-family: 'Pretendard'; src: url('../design-system/fonts/Pretendard-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('../design-system/fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('../design-system/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }

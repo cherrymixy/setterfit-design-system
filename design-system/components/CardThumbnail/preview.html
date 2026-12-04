@@ -1,0 +1,10 @@
+<!-- @dsCard group="Cards" height=260 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;max-width:300px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "m", "p": {"card": "Z everyday", "size": "m"}, "k": null}, {"c": "m", "p": {"card": "Simple Plan", "size": "m"}, "k": null}, {"c": "tall", "p": {"card": "프렌즈 체크카드", "size": "tall"}, "k": null}, {"c": "l", "p": {"card": "blue", "size": "l"}, "k": null}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"auto"}},e(DS.CardThumbnail,it.p,it.k))))));
+</script></div>

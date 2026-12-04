@@ -1,0 +1,10 @@
+<!-- @dsCard group="Form" height=170 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:grid;gap:14px;max-width:354px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "Info", "p": {"type": "info"}, "k": "닉네임은 2~8자, 한글/영문/숫자만 쓸 수 있어요"}, {"c": "Success", "p": {"type": "success"}, "k": "사용할 수 있는 닉네임이에요"}, {"c": "Error", "p": {"type": "error"}, "k": "이미 사용 중인 닉네임이에요"}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"100%"}},e(DS.HelperText,it.p,it.k))))));
+</script></div>

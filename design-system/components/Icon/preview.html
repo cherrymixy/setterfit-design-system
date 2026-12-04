@@ -1,0 +1,10 @@
+<!-- @dsCard group="Icons" height=150 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;max-width:600px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "", "p": {"name": "arrow-left"}, "k": null}, {"c": "", "p": {"name": "arrow-right"}, "k": null}, {"c": "", "p": {"name": "arrow-up"}, "k": null}, {"c": "", "p": {"name": "arrow-down"}, "k": null}, {"c": "", "p": {"name": "check"}, "k": null}, {"c": "", "p": {"name": "close"}, "k": null}, {"c": "", "p": {"name": "add"}, "k": null}, {"c": "", "p": {"name": "add-square"}, "k": null}, {"c": "", "p": {"name": "bell"}, "k": null}, {"c": "", "p": {"name": "bell-bold"}, "k": null}, {"c": "", "p": {"name": "user"}, "k": null}, {"c": "", "p": {"name": "user-bold"}, "k": null}, {"c": "", "p": {"name": "user-cross"}, "k": null}, {"c": "", "p": {"name": "headphones"}, "k": null}, {"c": "", "p": {"name": "danger-circle"}, "k": null}, {"c": "", "p": {"name": "card"}, "k": null}, {"c": "", "p": {"name": "clipboard-bold"}, "k": null}, {"c": "", "p": {"name": "sort"}, "k": null}, {"c": "", "p": {"name": "trash"}, "k": null}, {"c": "", "p": {"name": "logout"}, "k": null}, {"c": "", "p": {"name": "dice"}, "k": null}, {"c": "", "p": {"name": "home-bold"}, "k": null}, {"c": "", "p": {"name": "map-point-bold"}, "k": null}, {"c": "", "p": {"name": "search"}, "k": null}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"auto"}},e(DS.Icon,it.p,it.k))))));
+</script></div>

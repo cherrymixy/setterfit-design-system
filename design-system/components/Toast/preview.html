@@ -1,0 +1,10 @@
+<!-- @dsCard group="Feedback" height=170 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:grid;gap:14px;max-width:300px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "Success", "p": {"type": "success", "message": "문자 인증에 성공했어요"}, "k": null}, {"c": "Error", "p": {"type": "error", "message": "인증번호가 맞지 않아요"}, "k": null}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"100%"}},e(DS.Toast,it.p,it.k))))));
+</script></div>

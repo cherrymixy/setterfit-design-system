@@ -1,0 +1,27 @@
+<!-- @dsCard height=288 -->
+<style>
+.cv{position:relative;width:960px;height:288px;background:var(--background-base);overflow:hidden;font-family:var(--font-sans)}
+.cv svg{position:absolute;left:0;top:0}
+.b-blue{fill:var(--brand-primary)} .b-dark{fill:var(--blue-80)} .b-pale{fill:var(--surface-primary-subtle)} .b-ink{fill:var(--text-primary)} .b-light{fill:var(--brand-secondary)}
+.card{rx:var(--radius-16)} .pill{rx:12px} .dot{fill:var(--background-base)}
+.cv h1{position:absolute;left:40px;bottom:64px;margin:0;font-size:80px;line-height:.95;font-weight:700;letter-spacing:-0.03em;color:var(--text-primary)}
+.cv p{position:absolute;left:40px;bottom:36px;margin:0;max-width:440px;font-size:14px;line-height:20px;color:var(--text-tertiary)}
+</style>
+<div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: brand-primary 296x176, blue-80 208x132, surface-primary-subtle 176x112, text-primary 120x76, brand-secondary 208x132
+     arrangement: a fanned wallet of cards stacked from bottom-right, bleeding off the right and bottom edges
+     pattern: literal motif (the card) — rounded card tiles from radius-16 with a chip and a 2-pill number row, because the product is about the cards in your wallet
+     steps/radii: offsets in space-24/space-32/space-16, radius-16 cards, radius-full pills (12 = half of 24) -->
+<rect class="b-pale card" x="512" y="40" width="176" height="112"/>
+<rect class="b-light card" x="560" y="96" width="208" height="132"/>
+<rect class="b-dark card" x="624" y="24" width="208" height="132"/>
+<rect class="b-blue card" x="680" y="120" width="296" height="176"/>
+<rect class="dot pill" x="712" y="152" width="40" height="28" rx="6"/>
+<rect class="dot pill" x="712" y="232" width="72" height="24"/>
+<rect class="dot pill" x="800" y="232" width="72" height="24"/>
+<rect class="b-ink pill" x="512" y="248" width="120" height="24"/>
+</svg>
+<h1>SetterFit</h1>
+<p>놓치는 혜택 없이, 나답게</p>
+</div>

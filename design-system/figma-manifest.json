@@ -1,0 +1,558 @@
+{
+ "file": "https://www.figma.com/design/4hU3YmWKFZsqI8akLIyTVJ/Setterfit-Design-System",
+ "synced": "2026-12-04",
+ "components": [
+  {
+   "figma": "Linear / Arrows / Alt Arrow Left",
+   "id": "23:848",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Arrows / Alt Arrow Right",
+   "id": "23:850",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Arrows / Alt Arrow Up",
+   "id": "23:852",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Arrows / Alt Arrow Down",
+   "id": "23:854",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Check",
+   "id": "23:856",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Close",
+   "id": "23:858",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Add",
+   "id": "23:874",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Add Square",
+   "id": "23:878",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Notifications / Bell",
+   "id": "23:864",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Bold / Notifications / Bell",
+   "id": "23:884",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Users / User",
+   "id": "23:860",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Bold / Users / User",
+   "id": "23:892",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Users / User Cross",
+   "id": "23:870",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Call / Headphones",
+   "id": "23:866",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Danger Circle",
+   "id": "23:880",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Money / Card",
+   "id": "23:862",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Bold / Notes / Clipboard",
+   "id": "23:896",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Arrows / Sort Vertical",
+   "id": "23:872",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Essentional, UI / Trash",
+   "id": "23:876",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Linear / Arrows Action / Logout",
+   "id": "23:868",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Icon / Dice",
+   "id": "32:330",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Logo / Card company",
+   "id": "23:920",
+   "variants": 13,
+   "code": "CardCompanyLogo"
+  },
+  {
+   "figma": "Setterfit / Signature mark",
+   "id": "35:293",
+   "variants": 0,
+   "code": "Logo"
+  },
+  {
+   "figma": "Setterfit / Logo Blue",
+   "id": "37:244",
+   "variants": 0,
+   "code": "Logo"
+  },
+  {
+   "figma": "Setterfit / Logo White",
+   "id": "37:249",
+   "variants": 0,
+   "code": "Logo"
+  },
+  {
+   "figma": "Navigation / Home icon",
+   "id": "36:257",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Bold / Map & Location / Map Point",
+   "id": "23:888",
+   "variants": 0,
+   "code": "Icon"
+  },
+  {
+   "figma": "Icon / Category",
+   "id": "33:523",
+   "variants": 22,
+   "code": "CategoryIcon"
+  },
+  {
+   "figma": "Illust / Category",
+   "id": "33:750",
+   "variants": 11,
+   "code": "Illustration"
+  },
+  {
+   "figma": "Illust / Empty",
+   "id": "23:1234",
+   "variants": 3,
+   "code": "Illustration"
+  },
+  {
+   "figma": "Illust / Welcome hero",
+   "id": "23:1179",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "Mockup / Lock screen",
+   "id": "23:1289",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "Mockup / Push notification",
+   "id": "23:1348",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "UI / SMS illustration",
+   "id": "23:1243",
+   "variants": 3,
+   "code": "asset"
+  },
+  {
+   "figma": "System / Status bar",
+   "id": "23:1366",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "System / Home indicator",
+   "id": "23:1403",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "Keyboard / Number pad",
+   "id": "23:1407",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "Keyboard / Korean",
+   "id": "23:1447",
+   "variants": 0,
+   "code": "asset"
+  },
+  {
+   "figma": "Spec / Marker",
+   "id": "23:1520",
+   "variants": 0,
+   "code": "figma-only"
+  },
+  {
+   "figma": "Navigation / Header",
+   "id": "23:1529",
+   "variants": 0,
+   "code": "Header"
+  },
+  {
+   "figma": "Navigation / Search bar",
+   "id": "23:1535",
+   "variants": 2,
+   "code": "SearchBar"
+  },
+  {
+   "figma": "Onboarding / Progress",
+   "id": "23:1544",
+   "variants": 4,
+   "code": "OnboardingProgress"
+  },
+  {
+   "figma": "Sheet / Header",
+   "id": "23:1587",
+   "variants": 0,
+   "code": "SheetHeader"
+  },
+  {
+   "figma": "Navigation / Tab bar",
+   "id": "23:1594",
+   "variants": 3,
+   "code": "TabBar"
+  },
+  {
+   "figma": "Button / Fill",
+   "id": "23:1636",
+   "variants": 6,
+   "code": "Button"
+  },
+  {
+   "figma": "Button / Text link",
+   "id": "23:1693",
+   "variants": 0,
+   "code": "TextLink"
+  },
+  {
+   "figma": "Button / Clear",
+   "id": "23:1698",
+   "variants": 0,
+   "code": "ClearButton"
+  },
+  {
+   "figma": "Button / Add card",
+   "id": "23:1702",
+   "variants": 0,
+   "code": "AddCardButton"
+  },
+  {
+   "figma": "Form / Text input",
+   "id": "23:1713",
+   "variants": 4,
+   "code": "TextInput"
+  },
+  {
+   "figma": "Form / Search input",
+   "id": "23:1730",
+   "variants": 2,
+   "code": "SearchInput"
+  },
+  {
+   "figma": "Form / Nickname field",
+   "id": "23:1744",
+   "variants": 4,
+   "code": "NicknameField"
+  },
+  {
+   "figma": "Form / Select box",
+   "id": "23:1767",
+   "variants": 5,
+   "code": "SelectBox"
+  },
+  {
+   "figma": "Form / Helper text",
+   "id": "23:1785",
+   "variants": 4,
+   "code": "HelperText"
+  },
+  {
+   "figma": "Form / Segmented (신용/체크)",
+   "id": "23:1805",
+   "variants": 4,
+   "code": "Segmented"
+  },
+  {
+   "figma": "Form / Segmented (금액)",
+   "id": "23:1828",
+   "variants": 2,
+   "code": "AmountSegmented"
+  },
+  {
+   "figma": "Form / Agree row",
+   "id": "23:1841",
+   "variants": 4,
+   "code": "AgreeRow"
+  },
+  {
+   "figma": "Form / Toggle",
+   "id": "23:1866",
+   "variants": 2,
+   "code": "Toggle"
+  },
+  {
+   "figma": "Form / Photo",
+   "id": "23:1873",
+   "variants": 2,
+   "code": "Photo"
+  },
+  {
+   "figma": "Form / Photo add",
+   "id": "23:1880",
+   "variants": 0,
+   "code": "PhotoAdd"
+  },
+  {
+   "figma": "Form / Wheel picker",
+   "id": "23:1885",
+   "variants": 0,
+   "code": "WheelPicker"
+  },
+  {
+   "figma": "Calendar / Day",
+   "id": "23:1899",
+   "variants": 2,
+   "code": "CalendarDay"
+  },
+  {
+   "figma": "List / Option",
+   "id": "23:1911",
+   "variants": 2,
+   "code": "ListOption"
+  },
+  {
+   "figma": "List / Menu row",
+   "id": "23:1919",
+   "variants": 0,
+   "code": "MenuRow"
+  },
+  {
+   "figma": "List / Check option",
+   "id": "23:1926",
+   "variants": 2,
+   "code": "CheckOption"
+  },
+  {
+   "figma": "List / Accordion",
+   "id": "23:1939",
+   "variants": 2,
+   "code": "Accordion"
+  },
+  {
+   "figma": "Dropdown / Sort",
+   "id": "23:1968",
+   "variants": 0,
+   "code": "SortDropdown"
+  },
+  {
+   "figma": "List / Select option",
+   "id": "23:1952",
+   "variants": 2,
+   "code": "SelectOption"
+  },
+  {
+   "figma": "Dropdown / Option",
+   "id": "23:1960",
+   "variants": 2,
+   "code": "DropdownOption"
+  },
+  {
+   "figma": "Badge / Card status",
+   "id": "23:1979",
+   "variants": 6,
+   "code": "CardStatusBadge"
+  },
+  {
+   "figma": "Badge / Benefit",
+   "id": "23:2000",
+   "variants": 4,
+   "code": "BenefitBadge"
+  },
+  {
+   "figma": "Badge / Inquiry status",
+   "id": "23:2017",
+   "variants": 2,
+   "code": "InquiryStatusBadge"
+  },
+  {
+   "figma": "Chip / Filter",
+   "id": "23:2024",
+   "variants": 2,
+   "code": "FilterChip"
+  },
+  {
+   "figma": "Feedback / Toast",
+   "id": "23:2036",
+   "variants": 2,
+   "code": "Toast"
+  },
+  {
+   "figma": "Feedback / Status toast",
+   "id": "23:2047",
+   "variants": 2,
+   "code": "StatusToast"
+  },
+  {
+   "figma": "Feedback / Notice",
+   "id": "23:2060",
+   "variants": 0,
+   "code": "Notice"
+  },
+  {
+   "figma": "Feedback / Guide banner",
+   "id": "23:2065",
+   "variants": 0,
+   "code": "GuideBanner"
+  },
+  {
+   "figma": "Feedback / Warning box",
+   "id": "23:2070",
+   "variants": 0,
+   "code": "WarningBox"
+  },
+  {
+   "figma": "Feedback / Info box",
+   "id": "23:2074",
+   "variants": 0,
+   "code": "InfoBox"
+  },
+  {
+   "figma": "Card / Thumbnail",
+   "id": "23:2084",
+   "variants": 12,
+   "code": "CardThumbnail"
+  },
+  {
+   "figma": "Card / Manage item",
+   "id": "23:2117",
+   "variants": 2,
+   "code": "ManageCardItem"
+  },
+  {
+   "figma": "Card / Swipe delete",
+   "id": "23:2140",
+   "variants": 0,
+   "code": "SwipeDelete"
+  },
+  {
+   "figma": "Home / Banner",
+   "id": "23:2151",
+   "variants": 3,
+   "code": "HomeBanner"
+  },
+  {
+   "figma": "Home / My card",
+   "id": "23:2228",
+   "variants": 0,
+   "code": "MyCard"
+  },
+  {
+   "figma": "Home / Recent store",
+   "id": "23:2238",
+   "variants": 2,
+   "code": "RecentStore"
+  },
+  {
+   "figma": "Section / Title",
+   "id": "23:2248",
+   "variants": 2,
+   "code": "SectionTitle"
+  },
+  {
+   "figma": "Mypage / Stat",
+   "id": "23:2266",
+   "variants": 0,
+   "code": "MypageStat"
+  },
+  {
+   "figma": "Store / List item",
+   "id": "23:2278",
+   "variants": 1,
+   "code": "StoreListItem"
+  },
+  {
+   "figma": "Store / Recent item",
+   "id": "23:2316",
+   "variants": 0,
+   "code": "StoreRecentItem"
+  },
+  {
+   "figma": "Search / Result meta",
+   "id": "23:2327",
+   "variants": 0,
+   "code": "ResultMeta"
+  },
+  {
+   "figma": "Search / Store row",
+   "id": "23:2336",
+   "variants": 3,
+   "code": "StoreRow"
+  },
+  {
+   "figma": "Search / Card benefit",
+   "id": "23:2382",
+   "variants": 2,
+   "code": "CardBenefit"
+  },
+  {
+   "figma": "Search / Suggestion",
+   "id": "23:2408",
+   "variants": 3,
+   "code": "Suggestion"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Badges" height=210 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:grid;gap:14px;max-width:330px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "실적 달성", "p": {"status": "실적 달성"}, "k": null}, {"c": "실적 미입력", "p": {"status": "실적 미입력"}, "k": null}, {"c": "한도 소진", "p": {"status": "한도 소진"}, "k": null}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"100%"}},e(DS.CardStatusBadge,it.p,it.k))))));
+</script></div>

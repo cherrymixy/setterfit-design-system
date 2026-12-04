@@ -1,0 +1,39 @@
+name: Build tokens & docs
+
+# design-system/ 가 바뀌면 generated/ (tokens.css, tokens.ts, tokens.md, components.md)를 다시 만들어요.
+# PR에서는 검사만 하고, main에 들어오면 자동으로 커밋해요.
+on:
+  push:
+    branches: [main]
+    paths: ["design-system/**", "scripts/**"]
+  pull_request:
+    paths: ["design-system/**", "scripts/**", "generated/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check (PR)
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build.py --check
+      - name: Build and commit (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 scripts/build.py
+          if [ -n "$(git status --porcelain generated)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add generated
+            git commit -m "chore: regenerate tokens & docs"
+            git push
+          else
+            echo "generated/ is up to date"
+          fi

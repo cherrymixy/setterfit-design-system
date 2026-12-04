@@ -1,0 +1,10 @@
+<!-- @dsCard group="Actions" height=110 -->
+<div style="padding:16px;background:var(--background-base);min-height:100%;box-sizing:border-box">
+<div id="root" style="display:grid;gap:14px;max-width:200px"></div>
+<script>
+const DS=window.SetterFitDS, e=React.createElement;
+const items=[{"c": "기본", "p": {}, "k": "닉네임 변경"}, {"c": "섹션 링크", "p": {}, "k": "전체 보기"}];
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment,null,items.map((it,i)=>e("div",{key:i,style:{display:"grid",gap:"6px",justifyItems:"start",minWidth:0}},
+  it.c?e("span",{className:"caption-13-medium",style:{color:"var(--text-tertiary)"}},it.c):null,
+  e("div",{style:{width:"100%"}},e(DS.TextLink,it.p,it.k))))));
+</script></div>
