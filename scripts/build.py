@@ -4,6 +4,7 @@
 Reads design-system/ (the source, mirrored 1:1 into the Claude Design system) and writes generated/:
   tokens.css   CSS custom properties + type classes for the frontend
   tokens.ts    the same values as a typed object
+  flutter/sf_tokens.dart  the same values for Flutter (SfColor, SfSpacing, SfRadius, SfShadow, SfText)
   tokens.md    token tables people read
   components.md  component index (code name, Figma name, summary)
 
@@ -129,6 +130,38 @@ def render(t, colors, rows):
             ts.append(f"  {camel(s['name'])}: {{ fontFamily: '{g['family']}', fontSize: {int(s['fontSize'][:-2])}, lineHeight: {repr(lh) if isinstance(lh, str) else lh}, fontWeight: {s['fontWeight']}, letterSpacing: '{s.get('letterSpacing', '0')}' }},")
     ts.append("} as const;")
 
+    def dart_color(hexv):
+        h = hexv.lstrip("#")
+        if len(h) == 6:
+            h = "ff" + h
+        elif len(h) == 8:
+            h = h[6:] + h[:6]
+        return "Color(0x" + h.upper() + ")"
+    dart = ["// SetterFit tokens — generated from design-system/tokens.json by scripts/build.py. Do not edit.",
+            "// ignore_for_file: constant_identifier_names", "import 'package:flutter/painting.dart';", "",
+            "/// 색. 위젯에는 시맨틱 이름(textPrimary, surfaceSecondarySubtle…)만 써요.", "abstract final class SfColor {"]
+    for c in t["color"]["tokens"]:
+        dart.append(f"  static const {camel(c['name'])} = {dart_color(resolve(colors, c['value']))};")
+    dart += ["}", "", "abstract final class SfSpacing {"]
+    dart += [f"  static const double {camel(x['name']).replace('spacing', 's')} = {x['value'][:-2]};" for x in t["spacing"]["tokens"]]
+    dart += ["}", "", "abstract final class SfRadius {"]
+    dart += [f"  static const double {camel(x['name']).replace('radius', 'r')} = {x['value'][:-2]};" for x in t["radius"]["tokens"]]
+    dart += ["}", "", "abstract final class SfShadow {"]
+    for x in t["shadow"]["tokens"]:
+        parts = x["value"].split()
+        ox, oy, blur, spread, col = [p[:-2] for p in parts[:4]] + [parts[4]]
+        dart.append(f"  static const {camel(x['name']).replace('shadow', 'shadow')} = [BoxShadow(offset: Offset({ox}, {oy}), blurRadius: {blur}, spreadRadius: {spread}, color: {dart_color(col)})];")
+    dart += ["}", "", "/// 타입 스타일. 폰트: Pretendard(sans), Google Sans Flex(en).", "abstract final class SfText {"]
+    for g in t["type"]["groups"]:
+        fam = "Google Sans Flex" if g["family"] == "en" else "Pretendard"
+        for s in g["styles"]:
+            size = float(s["fontSize"][:-2]); lh = s["lineHeight"]
+            height = round(float(lh[:-2]) / size, 4) if isinstance(lh, str) and lh.endswith("px") else lh
+            ls = s.get("letterSpacing", "0"); ls = round(float(ls[:-2]) * size, 2) if ls.endswith("em") else 0
+            w = {400: "w400", 500: "w500", 600: "w600", 700: "w700"}[s["fontWeight"]]
+            dart.append(f"  static const {camel(s['name'])} = TextStyle(fontFamily: '{fam}', fontSize: {size:g}, height: {height}, fontWeight: FontWeight.{w}, letterSpacing: {ls});")
+    dart.append("}")
+
     md = ["# 토큰", "", "> `design-system/tokens.json`에서 자동 생성돼요. 직접 고치지 마세요.", "", "컴포넌트에는 **시맨틱 토큰**만 써요.", "", "## 시맨틱 색", "", "| 토큰 | 값 | 참조 | 쓰임 |", "| --- | --- | --- | --- |"]
     for c in t["color"]["tokens"]:
         if c["value"].startswith("{") or c["name"] == "overlay-dim":
@@ -145,7 +178,7 @@ def render(t, colors, rows):
 
     cm = ["# 컴포넌트 목록", "", "> `design-system/components/*/README.md`에서 자동 생성돼요.", "", "| 코드 | Figma | 요약 |", "| --- | --- | --- |"]
     cm += [f"| [{n}](../design-system/components/{n}/README.md) | `{f}` | {s} |" for n, f, s in rows]
-    return {"tokens.css": "\n".join(css) + "\n", "tokens.ts": "\n".join(ts) + "\n", "tokens.md": "\n".join(md) + "\n", "components.md": "\n".join(cm) + "\n"}
+    return {"flutter/sf_tokens.dart": "\n".join(dart) + "\n", "tokens.css": "\n".join(css) + "\n", "tokens.ts": "\n".join(ts) + "\n", "tokens.md": "\n".join(md) + "\n", "components.md": "\n".join(cm) + "\n"}
 
 
 def main():
@@ -155,7 +188,7 @@ def main():
     rows = components()
     files = render(t, colors, rows)
     stale = []
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "flutter"), exist_ok=True)
     for name, text in files.items():
         p = os.path.join(OUT, name)
         old = open(p, encoding="utf-8").read() if os.path.exists(p) else None

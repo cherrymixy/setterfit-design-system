@@ -17,7 +17,7 @@ Claude 디자인: SetterFit 디자인시스템  →  "SetterFit 디자인시스�
 ## 폴더
 
 - [`design-system/`](design-system/) — 브랜드북([README](design-system/README.md)), [워크플로우](design-system/workflow.md), `tokens.json`, 컴포넌트 59개의 문서(`components/<이름>/README.md`), 에셋, 폰트
-- [`generated/`](generated/) — 자동 생성: [토큰 표](generated/tokens.md), [컴포넌트 목록](generated/components.md), `tokens.css`, `tokens.ts`
+- [`generated/`](generated/) — 자동 생성: [토큰 표](generated/tokens.md), [컴포넌트 목록](generated/components.md), `tokens.css`, `tokens.ts`, `flutter/sf_tokens.dart`
 - [`docs/policy/`](docs/policy/) — 기획이 확정한 정책 md
 - [`docs/screens/`](docs/screens/) — 화면 디스크립션 md ([템플릿](docs/screens/_template.md))
 - [`scripts/`](scripts/) — 빌드·검사·Figma 동기화 스크립트
@@ -33,6 +33,12 @@ Claude 디자인: SetterFit 디자인시스템  →  "SetterFit 디자인시스�
 ```ts
 import { color, spacing, typography } from "./generated/tokens";
 color.textPrimary; // '#131313'
+```
+
+```dart
+import 'sf_tokens.dart'; // generated/flutter/sf_tokens.dart
+Container(color: SfColor.surfaceSecondarySubtle, padding: EdgeInsets.all(SfSpacing.s16),
+  child: Text('혜택 확인하기', style: SfText.body16Medium.copyWith(color: SfColor.textPrimary)));
 ```
 
 ## 자동 반영
