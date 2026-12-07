@@ -1,78 +1,94 @@
-# 세터핏 프론트엔드 결정 (제안)
+# 세터핏 프론트엔드 결정
 
-백엔드(서버·DB·호스팅)를 뺀 앱 쪽 결정 전부예요. **굵은 항목**은 개발팀 컨펌이 필요해요.
+앱(`setterfit/mobile`) 쪽 결정을 한곳에 모았어요. 2026-12-07에 실제 레포·Confluence와 맞췄어요.
+
+- **확정** — 개발팀이 이미 정했어요. 근거는 `setterfit/mobile`의 `docs/adr/`(ADR 0001~0012)와 `docs/implementation-status.md`예요.
+- **제안** — 아직 정해지지 않아서 디자인 쪽에서 제안해요. 개발팀 컨펌이 필요해요.
+- **미정** — 개발팀 결정 대기 목록(DECISION-00x)에 있어요.
 
 ![세터핏 프론트엔드 스택](../architecture/setterfit-frontend-stack.png)
 
 ## 1. 기반
 
-| 항목 | 결정 | 이유 |
+| 항목 | 결정 | 상태 |
 | --- | --- | --- |
-| 프레임워크 | Flutter 3 (stable) · Dart 3 | iOS·안드로이드 한 코드 |
-| **최소 지원** | iOS 15+ · Android 8.0 (API 26)+ | 국내 사용자 대부분 포함, Firebase 최소 요구 충족 |
-| 화면 | 세로 고정 · 라이트 모드만 · 기준 402×874 | 디자인 기준과 같게 |
-| 문구 | 한국어만, `flutter gen_l10n`(.arb)에 모아 둠 | 문구 수정이 코드 수정이 안 되게 |
+| 프레임워크 | Flutter 3.44.6 (FVM으로 고정) · Dart ^3.12.2 | 확정 |
+| 화면 크기 | flutter_screenutil, 디자인 기준 크기로 반응형 (ADR 0001) | 확정 |
+| 플랫폼 UI | 공통 브랜드 UI + 필요한 곳만 Material/Cupertino (ADR 0009) | 확정 |
+| 최소 지원 OS | iOS 15+ · Android 8.0 (API 26)+ | 제안 |
+| 화면 방향·테마 | 세로 고정 · 라이트 모드만 | 제안 (ADR에서 dark theme는 범위 밖) |
+| 문구 | 한국어만, `.arb`(gen_l10n)에 모아 둠 | 제안 |
 
 ## 2. 구조
 
-| 항목 | 결정 | 이유 |
+| 항목 | 결정 | 상태 |
 | --- | --- | --- |
-| 폴더 | 기능별(feature-first): `presentation / application / data` | 디자인·개발이 같은 폴더를 보고 일함 |
-| **상태 관리** | Riverpod (+ riverpod_generator) | 가짜 데이터 → API 교체가 provider 한 줄 |
-| **라우팅** | go_router | 푸시 딥링크(혜택 등록 → 05-1-1, 문의 답변 → 07-7-8, 카드 재확인 → 03-2-5) |
-| 로딩·오류 | Riverpod `AsyncValue` → 공통 로딩·오류·빈 상태 위젯(EmptyState, Toast) | 화면마다 처리 방식이 달라지지 않게 |
+| 폴더 | `app / core / features` 기능별 Clean Architecture (ADR 0003) | 확정 |
+| 상태관리·DI | Riverpod 3.3.2 + riverpod_generator, 별도 DI 없음 (ADR 0002·0006) | 확정 |
+| 라우팅 | go_router 17 + 로그인·온보딩 guard + 경로 오류 화면 (ADR 0004) | 확정 |
+| 오류 처리 | Exception → Failure → Result → AsyncValue (ADR 0007) | 확정 |
+| 로딩·빈 상태·오류 화면 | core 공통 위젯 (CORE-UI-001) | 확정 |
+| import 경계 | architecture 테스트로 자동 검사 (ADR 0011) | 확정 |
 
 ## 3. 데이터·API
 
-| 항목 | 결정 | 이유 |
+| 항목 | 결정 | 상태 |
 | --- | --- | --- |
-| **API 계약** | OpenAPI 3.1 명세 → [`docs/api/openapi.yaml`](../api/openapi.yaml) | 프론트·백엔드가 같은 문서로 작업 |
-| 네트워크 | dio + 인터셉터(토큰 첨부, 401이면 refresh 후 1회 재시도, 로깅) | 인증·오류를 한곳에서 |
-| 클라이언트·모델 | retrofit + freezed + json_serializable (build_runner) | 명세 그대로 타입 있는 코드 |
-| 토큰 저장 | flutter_secure_storage | 키체인·키스토어 암호화 |
-| 기기 저장 | shared_preferences: 최근 확인한 매장(최대 5), 최근 검색어(최대 15), 권한 안내 노출 여부 | 서버 없이 기기에만 |
-| 문자 인증 | url_launcher로 문자 앱 열기(수신 1688-5135, 문구 자동 입력) + 3초 간격 폴링(최대 3분) | MO 인증 정책 그대로 |
-| 사진 첨부 | image_picker (JPEG·PNG·HEIC, 최대 3장) | 1:1 문의 |
+| 서버 | FastAPI + MySQL, AWS. `dev-api.setterfit.com` · `api.setterfit.com` | 확정 (백엔드) |
+| API 명세 | 회원가입·카드 등록은 백엔드 정의, 나머지는 [`docs/api/openapi.yaml`](../api/openapi.yaml)로 제안 | 일부 확정 |
+| 네트워크 | dio + retrofit + json_serializable, 오류는 공통 변환 (ADR 0005) | 확정 |
+| 생성 코드 | `.g.dart`를 커밋하고 CI에서 재생성 diff 검사 (ADR 0012) | 확정 |
+| 모델 불변 객체 | freezed | 제안 |
+| 토큰 저장 | flutter_secure_storage | 미정 (DECISION-002) |
+| 기기 저장 | shared_preferences: 최근 확인한 매장(최대 5), 최근 검색어(최대 15), 권한 안내 노출 여부 | 제안 |
+| 문자 인증 | url_launcher로 문자 앱 열기(서버가 준 `sms_msg` 자동 입력) + 인증 상태 폴링 | 제안 (API는 확정) |
+| 사진 첨부 | image_picker → presigned URL로 S3에 직접 업로드 (JPEG·PNG·HEIC, 최대 3장) | 제안 (업로드 방식은 확정) |
 
 ## 4. UI
 
-| 항목 | 결정 |
-| --- | --- |
-| 디자인시스템 | `setterfit_design_system` 패키지(이 저장소 `flutter/`) — `sf_tokens.dart` 자동 생성 + Sf 위젯 59개 |
-| 카탈로그 | Widgetbook (위젯을 상태별로 보고 리뷰) |
-| 이미지 | flutter_svg(로고·일러스트), cached_network_image(카드 이미지·카드사 로고) |
-| 폰트 | Pretendard(국문), Google Sans Flex(영문·숫자) |
+| 항목 | 결정 | 상태 |
+| --- | --- | --- |
+| 브랜드 색·테마 | `#3C5CFF` 토큰 + Material/Cupertino 공통 테마 (DESIGN-001) | 확정 |
+| 디자인 토큰 | PR #3(`feature/#2-design-system`)에서 색상·타이포·radius·Pretendard 작업 중 | 진행 중 |
+| 토큰 원본 | 이 저장소 `generated/flutter/sf_tokens.dart`(Figma에서 자동 생성)를 앱이 그대로 쓰기 | 제안 — PR #3과 맞춰야 해요 |
+| Sf 위젯 | 디자인시스템 59개 컴포넌트를 Flutter 위젯으로 | 제안 |
+| 카탈로그 | Widgetbook (위젯을 상태별로 보고 리뷰) | 제안 |
+| 이미지 | flutter_svg(로고·일러스트), cached_network_image(`media.setterfit.com`의 카드 이미지·카드사 로고) | 제안 |
+| 스플래시 | 공식 로고 + `#3C5CFF` + 700ms 모션 (STARTUP-001) | 확정 |
+| 앱 아이콘 | 배경·safe area 시안 필요 | 미정 (DECISION-006, 디자인 작업) |
 
 ## 5. 알림·측정
 
-| 항목 | 결정 |
-| --- | --- |
-| **푸시** | Firebase Cloud Messaging (firebase_messaging) + flutter_local_notifications(앱 켜져 있을 때) · 발송 시간 제한(08–21시)은 서버 |
-| **오류 수집** | Firebase Crashlytics |
-| **사용자 분석** | Firebase Analytics · 이벤트 명세는 마케터와 따로 정리 |
+| 항목 | 결정 | 상태 |
+| --- | --- | --- |
+| 푸시 | 가입 때 FCM(안드로이드)·APN(아이폰) 토큰을 서버에 보냄 → firebase_messaging + flutter_local_notifications | 토큰 수집은 확정, 패키지는 제안 |
+| 오류 수집 | AppLogger → ErrorReporter 구조만 있음. Crashlytics 제안 | 미정 (DECISION-003) |
+| 사용자 분석 | Firebase Analytics 제안, 이벤트 목록은 마케터와 | 미정 (DECISION-004) |
 
 ## 6. 환경·배포
 
-| 항목 | 결정 |
-| --- | --- |
-| **환경** | flavor `dev` / `prod` — `--dart-define-from-file`로 서버 주소·앱 이름·번들 ID 분리 |
-| CI | GitHub Actions: PR마다 `dart format` · `flutter analyze` · 테스트 |
-| **배포** | fastlane → TestFlight · Google Play 내부 테스트, 팀 QA는 Firebase App Distribution |
-| 버전 | `1.0.0+빌드번호` (semver) |
+| 항목 | 결정 | 상태 |
+| --- | --- | --- |
+| 환경 | flavor `local` / `dev` / `staging` / `prod`, 미지정이면 local (CONFIG-001~004) | 확정 |
+| 버전 | `1.0.0+빌드번호` | 확정 |
+| CI | 검사 항목은 정해짐: format · analyze · test · build_runner 재생성 diff. 아직 workflow 없음 (CI-001) | 제안: GitHub Actions로 PR마다 |
+| CD | 아직 없음. 랜딩만 GitHub Actions로 자동 배포 중 | 제안: fastlane → TestFlight · Play 내부 테스트, 팀 QA는 Firebase App Distribution |
+| 서명·배포 점검 | RELEASE-001, RELEASE-QA-001 | 예정 |
 
 ## 7. 품질
 
-| 항목 | 결정 |
-| --- | --- |
-| 테스트 | 단위(provider·repository) · 위젯 + 골든(디자인시스템 위젯) · 통합(가입 → 카드 등록) |
-| 접근성 | 버튼·아이콘에 Semantics 라벨, 글자 크기 1.3배까지 레이아웃 유지, 터치 영역 44pt 이상 |
-| 린트 | flutter_lints |
+| 항목 | 결정 | 상태 |
+| --- | --- | --- |
+| 완료 기준 | 관련 테스트 + `fvm flutter analyze` + `fvm flutter test` + 필요하면 실제 기기 확인 | 확정 |
+| 테스트 | 단위 · Provider · 위젯 (현재 69개) | 확정 |
+| 골든 테스트 | Sf 위젯 스크린샷 비교 | 제안 |
+| 접근성 | Semantics 라벨, 글자 크기 1.3배, 터치 44pt (A11Y-001) | 예정 |
 
 ## 8. 협업
 
-| 항목 | 결정 |
-| --- | --- |
-| **저장소** | `setterfit-app` 새로 만들기 (이 디자인시스템 저장소는 그대로) |
-| 브랜치 | GitHub Flow: `main` + `feat/…` `fix/…`, PR 1명 승인 후 머지 |
-| 커밋 | Conventional Commits (`feat:` `fix:` `docs:` …) |
-| 화면 작업 | 화면 하나 = PR 하나, 가짜 데이터로 먼저 → 개발팀이 Repository를 API로 교체 |
+| 항목 | 결정 | 상태 |
+| --- | --- | --- |
+| 저장소 | `setterfit/mobile` (이 디자인시스템 저장소는 별도) | 확정 |
+| 브랜치 | `main` · `develop` · `feature/#이슈번호-이름` | 확정 (레포 기준) |
+| 작업 규칙 | `AGENTS.md` + 구현 현황의 고정 ID(DESIGN-001 등)로 추적 | 확정 |
+| 화면 작업 | 화면 하나 = 고정 ID 하나 = PR 하나. 가짜 데이터로 먼저, API가 나오면 Repository 교체 | 제안 |

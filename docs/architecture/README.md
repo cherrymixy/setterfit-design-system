@@ -10,6 +10,6 @@
 
 ![세터핏 서비스 아키텍처](setterfit-architecture.png)
 
-- 프론트엔드 스택 제안(2026-12)이에요. 서버 영역은 개발팀이 정하면 채워요.
-- 그림 원본은 `frontend-stack.html`, `architecture.html`이에요. 고친 뒤 브라우저로 열어 캡처하거나 Claude에게 "아키텍처 그림 갱신해줘"라고 하면 돼요.
+- 프론트엔드 스택 그림의 원본은 Figma예요: [Setterfit Design System › Frontend stack](https://www.figma.com/design/4hU3YmWKFZsqI8akLIyTVJ/Setterfit-Design-System?node-id=101-552). 2026-12-07에 `setterfit/mobile` 레포와 Confluence 개발 문서에 맞췄어요. 파란 칸은 개발팀 확정, 흰 칸은 제안이에요.
+- `frontend-stack.html`은 첫 버전 원본이라 더 이상 고치지 않아요. 서비스 구조 그림 원본은 `architecture.html`이에요.
 - 로고는 [Simple Icons](https://simpleicons.org)(CC0)에서 가져왔어요.
