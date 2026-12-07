@@ -137,6 +137,8 @@ abstract final class SfColor {
   static const extraSplashSky = Color(0xFF0099FF);
   static const extraIllustLine = Color(0xFFB1D8FF);
   static const extraKeypadBg = Color(0xFFD1D4DB);
+  static const extraGray300 = Color(0xFFD9D9D9);
+  static const extraGray700 = Color(0xFF444444);
   static const artD6e4ff = Color(0xFFD6E4FF);
   static const artE6efff = Color(0xFFE6EFFF);
   static const art5b6474 = Color(0xFF5B6474);

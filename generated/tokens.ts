@@ -133,6 +133,8 @@ export const color = {
   extraSplashSky: '#0099ff',
   extraIllustLine: '#b1d8ff',
   extraKeypadBg: '#d1d4db',
+  extraGray300: '#d9d9d9',
+  extraGray700: '#444444',
   artD6e4ff: '#d6e4ff',
   artE6efff: '#e6efff',
   art5b6474: '#5b6474',
