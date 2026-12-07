@@ -146,6 +146,8 @@
 | `extra-splash-sky` | `#0099ff` |
 | `extra-illust-line` | `#b1d8ff` |
 | `extra-keypad-bg` | `#d1d4db` |
+| `extra-gray-300` | `#d9d9d9` |
+| `extra-gray-700` | `#444444` |
 | `art-d6e4ff` | `#d6e4ff` |
 | `art-e6efff` | `#e6efff` |
 | `art-5b6474` | `#5b6474` |
