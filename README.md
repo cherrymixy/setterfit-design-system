@@ -1,5 +1,7 @@
 # SetterFit Design System
 
+> **이 저장소는 [setterfit/design-system](https://github.com/setterfit/design-system)으로 옮겼어요 (2026-12-09).** 여기는 더 이상 갱신하지 않아요.
+
 세터핏(카드 혜택 안내 앱)의 디자인시스템 저장소예요. **Figma가 원본**, 이 저장소가 **md·토큰의 기준**, Claude 디자인이 **초안 작업대**예요.
 
 ```text
